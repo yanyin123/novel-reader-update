@@ -1,8 +1,8 @@
 {
-  "version": "1.7.8",
-  "webVersion": "1.7.8",
+  "version": "1.7.9",
+  "webVersion": "1.7.9",
   "apkVersion": 14,
-  "changelog": "翻页改为纸页滑动动画消除白光；无封面书籍自动使用通用封面",
+  "changelog": "翻页效果弱化为轻微淡入位移",
   "updated": "2026-12-24",
   "apkUrl": "",
   "layers": [
@@ -31,6 +31,16 @@
         {
           "name": "polish.js",
           "url": "v1.7.8/polish.js"
+        }
+      ]
+    },
+    {
+      "v": "1.7.9",
+      "dir": "v1.7.9",
+      "files": [
+        {
+          "name": "polish.js",
+          "url": "v1.7.9/polish.js"
         }
       ]
     }
