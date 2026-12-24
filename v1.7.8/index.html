@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>小说阅读器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand" id="brandBtn"><span class="brand-mark">📖</span><span>小说阅读器</span></div>
+      <div class="top-actions">
+        <button id="updateBtn" title="在线更新">⬆</button>
+        <button id="themeBtn" title="切换主题">🌙</button>
+        <button id="historyBtn" title="阅读历史">🕘</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input id="searchInput" type="search" placeholder="搜索书名、作者…" autocomplete="off">
+      <button id="searchBtn">搜索</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="discover"><span class="tab-ico">✦</span><span>发现</span></button>
+    <button class="tab" data-tab="bookshelf"><span class="tab-ico">📚</span><span>书架</span></button>
+    <button class="tab" data-tab="search"><span class="tab-ico">🔍</span><span>搜索</span></button>
+    <button class="tab" data-tab="history"><span class="tab-ico">🕘</span><span>历史</span></button>
+  </nav>
+
+  <main>
+    <section id="discoverView">
+      <div class="tag-head"><span>分类热搜</span><small id="sourceCount"></small></div>
+      <div class="filter-bar" id="hotTags"></div>
+      <div class="section-head"><span id="discoverTitle">热门榜单</span></div>
+      <div class="grid" id="discoverGrid"></div>
+      <div class="load-more"><button id="discoverMore">加载更多</button></div>
+    </section>
+
+    <section id="bookshelfView" class="hidden">
+      <div class="section-head"><span>我的书架</span><div><small id="bookshelfCount"></small> <button id="clearBookshelf" class="link-btn">清空书架</button></div></div>
+      <div class="grid" id="bookshelfGrid"></div>
+    </section>
+
+    <section id="searchView" class="hidden">
+      <div class="source-bar">
+        <button id="sourceToggle" class="source-toggle">书源：<span id="sourceLabel">全部</span> <span class="caret">▾</span></button>
+        <span class="muted small" id="sourceHint">点击展开/折叠，可多选</span>
+      </div>
+      <div id="sourcePanel" class="source-panel hidden">
+        <div class="source-panel-actions">
+          <button id="sourceAll">全选</button>
+          <button id="sourceNone">清空（全部）</button>
+          <input id="sourceFilterInput" placeholder="筛选源名称…">
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </div>
+      <div class="section-head"><span id="searchTitle">搜索结果</span><small id="searchCount"></small></div>
+      <div id="searchNotice" class="notice hidden"></div>
+      <div class="grid" id="searchGrid"></div>
+      <div class="load-more"><button id="searchMore">加载更多</button></div>
+    </section>
+
+    <section id="historyView" class="hidden">
+      <div class="section-head"><span>阅读历史</span><button id="clearHistory" class="link-btn">清空</button></div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <div id="status" class="status"></div>
+  </main>
+
+  <!-- 详情弹层 -->
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-mask" data-close="detail"></div>
+    <div class="modal-panel">
+      <div class="detail-head">
+        <img id="detailCover" alt="封面">
+        <div class="detail-meta">
+          <h2 id="detailTitle"></h2>
+          <div id="detailAuthor" class="muted"></div>
+          <div id="detailKind" class="tags"></div>
+          <div id="detailLast" class="muted small"></div>
+          <div class="detail-btns">
+            <button id="detailReadBtn" class="primary">开始阅读</button>
+            <button id="detailShelfBtn" class="ghost">+ 加入书架</button>
+            <button id="detailSwitchBtn" class="ghost">换源</button>
+            <button id="detailDownloadBtn" class="ghost">下载整本</button>
+          </div>
+        </div>
+        <button class="close-btn" data-close="detail">✕</button>
+      </div>
+      <p id="detailIntro" class="intro"></p>
+      <div class="chapter-bar">
+        <span id="chapterCount">目录</span>
+        <div>
+          <button id="chapterOrderBtn" class="ghost small-btn">倒序</button>
+          <button id="chapterSearchBtn" class="ghost small-btn">跳章</button>
+        </div>
+      </div>
+      <div id="chapterList" class="chapter-list"></div>
+    </div>
+  </div>
+
+  <!-- 阅读器 -->
+  <div id="reader" class="reader hidden">
+    <div class="reader-bar">
+      <button id="readerBack" class="rbtn">← 返回</button>
+      <div class="reader-title" id="readerTitle"></div>
+      <div class="reader-tools">
+        <button id="readerFontMinus" class="rbtn" title="缩小字号">A-</button>
+        <button id="readerFontPlus" class="rbtn" title="放大字号">A+</button>
+        <button id="readerSetBtn" class="rbtn" title="阅读设置">设置</button>
+        <button id="readerTocBtn" class="rbtn" title="目录">目录</button>
+      </div>
+    </div>
+    <div class="reader-body" id="readerBody">
+      <div class="reader-content" id="readerContent"></div>
+      <div class="reader-nav">
+        <button id="prevChapter">上一章</button>
+        <button id="nextChapter">下一章</button>
+      </div>
+      <div id="readerStatus" class="status"></div>
+      <div id="pageTurn" class="page-turn hidden"></div>
+    </div>
+    <div id="readerPageBar" class="reader-page-bar hidden">
+      <button id="readerPagePrev">上一页</button>
+      <span id="readerPageInfo">1 / 1 页</span>
+      <button id="readerPageNext">下一页</button>
+    </div>
+    <div id="readerToc" class="reader-toc hidden">
+      <div class="reader-toc-head"><span>章节目录</span><button id="readerTocClose">✕</button></div>
+      <div id="readerTocList" class="chapter-list"></div>
+    </div>
+    <div id="readerSettings" class="reader-settings hidden">
+      <div class="rs-mask" id="readerSettingsMask"></div>
+      <div class="rs-sheet">
+        <div class="rs-head"><span>阅读设置</span><button id="readerSettingsClose">✕</button></div>
+        <div class="rs-group">
+          <div class="rs-label">字体</div>
+          <div class="rs-options" id="rsFonts"></div>
+        </div>
+        <div class="rs-group">
+          <div class="rs-label">文字大小 <b id="rsFontSizeVal">19</b></div>
+          <div class="rs-slider-row"><button id="rsFontMinus">A-</button><input id="rsFontSize" type="range" min="14" max="34" step="1"><button id="rsFontPlus">A+</button></div>
+        </div>
+        <div class="rs-group">
+          <div class="rs-label">行距 <b id="rsLineHeightVal">1.9</b></div>
+          <input id="rsLineHeight" type="range" min="1.4" max="2.6" step="0.1">
+        </div>
+        <div class="rs-group">
+          <div class="rs-label">阅读背景</div>
+          <div class="rs-bg-grid" id="rsBgs"></div>
+        </div>
+        <div class="rs-group">
+          <div class="rs-label">离线阅读 <b id="rsCacheInfo"></b></div>
+          <div class="rs-options"><button class="rs-opt" id="rsDownloadBtn">下载整本书（离线可读）</button></div>
+        </div>
+        <div class="rs-group">
+          <div class="rs-label">翻页方式</div>
+          <div class="rs-options" id="rsModes"></div>
+          <p class="rs-tip">轻点正文中间隐藏/显示上下栏；翻页模式下点左侧向左翻、点右侧向右翻，也能左右滑动。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 换源弹层 -->
+  <div id="altModal" class="modal hidden">
+    <div class="modal-mask" data-close="alt"></div>
+    <div class="modal-panel small-panel">
+      <div class="alt-head"><span>选择书源</span><button class="close-btn" data-close="alt">✕</button></div>
+      <div id="altList" class="alt-list"></div>
+    </div>
+  </div>
+
+  <!-- 在线更新弹层 -->
+  <div id="updateModal" class="modal hidden">
+    <div class="modal-mask" data-close="update"></div>
+    <div class="modal-panel small-panel">
+      <div class="alt-head"><span>在线更新</span><button class="close-btn" data-close="update">✕</button></div>
+      <div class="upd-row">
+        <label for="updateServer">更新源地址（一般无需填写）</label>
+        <input id="updateServer" type="url" placeholder="https://cdn.jsdelivr.net/gh/用户名/仓库@main" autocomplete="off">
+      </div>
+      <div id="updateInfo" class="upd-info"></div>
+      <div id="updateLog" class="upd-log"></div>
+      <div class="upd-btns">
+        <button id="updateCheckBtn" class="primary">立即检查并更新</button>
+        <button id="sourceUpdateBtn" class="ghost">在线更新书源（流量）</button>
+        <button id="updateApkBtn" class="ghost hidden">安装新版 APP</button>
+        <button id="updateResetBtn" class="ghost">恢复内置版本</button>
+      </div>
+      <p class="upd-tip">更新源放在公网，手机用流量或任意 Wi-Fi 都能更新，不需要和电脑在同一网络。APP 每次启动会自动比对版本，有新版本就静默下载并重启界面。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="engine.js"></script>
+  <script src="sources.js"></script>
+  <script src="native.js"></script>
+  <script src="app.js"></script>
+  <script src="polish.js"></script>
+  <script src="update.js"></script>
+  <script src="subscriptions.js"></script>
+  <script src="source-updater.js"></script>
+</body>
+</html>
