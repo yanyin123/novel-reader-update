@@ -1,8 +1,8 @@
 {
-  "version": "1.7.7",
-  "webVersion": "1.7.7",
+  "version": "1.7.8",
+  "webVersion": "1.7.8",
   "apkVersion": 14,
-  "changelog": "首次公网增量更新：更新弹层文案微调，验证自动更新链路",
+  "changelog": "翻页改为纸页滑动动画消除白光；无封面书籍自动使用通用封面",
   "updated": "2026-12-24",
   "apkUrl": "",
   "layers": [
@@ -13,6 +13,24 @@
         {
           "name": "index.html",
           "url": "v1.7.7/index.html"
+        }
+      ]
+    },
+    {
+      "v": "1.7.8",
+      "dir": "v1.7.8",
+      "files": [
+        {
+          "name": "index.html",
+          "url": "v1.7.8/index.html"
+        },
+        {
+          "name": "style.css",
+          "url": "v1.7.8/style.css"
+        },
+        {
+          "name": "polish.js",
+          "url": "v1.7.8/polish.js"
         }
       ]
     }
