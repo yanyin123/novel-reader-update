@@ -1,0 +1,20 @@
+{
+  "version": "1.7.7",
+  "webVersion": "1.7.7",
+  "apkVersion": 13,
+  "changelog": "首次公网增量更新：更新弹层文案微调，验证自动更新链路",
+  "updated": "2026-12-24",
+  "apkUrl": "",
+  "layers": [
+    {
+      "v": "1.7.7",
+      "dir": "v1.7.7",
+      "files": [
+        {
+          "name": "index.html",
+          "url": "v1.7.7/index.html"
+        }
+      ]
+    }
+  ]
+}
